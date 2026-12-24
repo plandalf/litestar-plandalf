@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "litestar-plandalf"
+version = "1.0.0"
+description = "Plandalf Checkouts and Deadline timers for Litestar templates"
+authors = [{ name = "Plandalf" }]
+license = "MIT"
+license-files = ["LICENSE"]
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = ["litestar>=2.25,<3", "Jinja2>=3.1,<4", "pydantic>=2.10,<3", "MarkupSafe>=2.1"]
+classifiers = ["Programming Language :: Python :: 3"]
+
+[project.urls]
+Source = "https://github.com/plandalf/litestar-plandalf"
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests/test_plugin.py", "/tests/policy.json", "/README.md", "/LICENSE", "/logo.png", "/CHANGELOG.md", "/pyproject.toml"]
+
+[project.optional-dependencies]
+test = ["pytest", "httpx"]
+
+[project.scripts]
+check-plandalf = "litestar_plandalf.check:main"

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edit {{ slug }}</title>
+<style>
+body{font:16px/1.5 system-ui;color:#193232;max-width:42em;margin:2em auto;padding:0 16px}
+a{color:#12645e}nav{display:flex;gap:16px;flex-wrap:wrap}
+fieldset{padding:0;border:0;min-width:0;margin:32px 0}
+legend{font-size:1.3em;font-weight:600;padding:0}
+.field{margin:16px 0}input:not([type=checkbox]),select,button{display:block;padding:8px;font:inherit;border:1px solid #798888;border-radius:4px;box-sizing:border-box;max-width:100%;margin-top:4px}
+input:not([type=checkbox]){width:40em}small{display:block;color:#506262;margin-top:4px}
+[aria-invalid=true]{border-color:#b42318!important}[role=alert]{color:#b42318}
+footer{position:sticky;bottom:0;background:white;padding:12px 0}
+button{background:#12645e;color:white;padding:8px 24px;cursor:pointer}
+</style></head><body>
+<header><nav><a href="#settings">Plandalf settings</a>{% for item in slugs %}<a href="/edit/{{ item }}">{{ item|capitalize }}</a>{% endfor %}</nav>
+<h1>Edit {{ slug }}</h1><a href="/{{ slug }}">View page</a></header>
+{% macro field(name,label,choices=none,help='') %}
+<div class="field"><label for="{{ name }}">{{ label }}</label>
+{% set invalid = 'aria-invalid=true' if name in errors else '' %}
+{% if choices %}<select id="{{ name }}" name="{{ name }}" {{ invalid }}>
+{% for key,text in choices %}<option value="{{ key }}"{% if values[name]==key %} selected{% endif %}>{{ text }}</option>{% endfor %}
+</select>{% else %}<input id="{{ name }}" name="{{ name }}" value="{{ values[name] }}" {{ invalid }}>{% endif %}
+{% if name in errors %}<div role="alert">{{ errors[name] }}</div>{% endif %}
+{% if help %}<small>{{ help }}</small>{% endif %}</div>
+{% endmacro %}
+<form method="post">
+<input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+<fieldset id="settings"><legend>Plandalf settings</legend>
+{{ field('host','Plandalf host') }}{{ field('mode','Mode',core.MODE[1:],core.NOTE) }}
+<label><input name="everywhere" type="checkbox"{% if values.everywhere %} checked{% endif %}> Load on every page</label></fieldset>
+{{ field('title','Page title') }}
+{% for key,title,model,fields in groups %}
+<fieldset><legend>Plandalf {{ title }}</legend>{{ {"button":"Open a Checkout from a button.","inline":"Place a Checkout in the page.","timer":"Show how much time remains."}[key] }}
+{% for name,label,options,help in fields %}{{ field(key+'_'+name,label,options,help) }}{% endfor %}
+</fieldset>{% endfor %}
+<footer><button type="submit">Save</button></footer></form></body></html>

@@ -1,0 +1,39 @@
+{
+    "script-src-elem": [
+        "https://shop.plandalf.dev",
+        "https://js.stripe.com",
+        "https://*.js.stripe.com",
+        "https://*.paypal.com",
+        "https://*.paypalobjects.com"
+    ],
+    "frame-src": [
+        "https://shop.plandalf.dev",
+        "https://js.stripe.com",
+        "https://*.js.stripe.com",
+        "https://hooks.stripe.com",
+        "https://*.paypal.com"
+    ],
+    "connect-src": [
+        "https://shop.plandalf.dev",
+        "https://countdown.plandalf.dev",
+        "https://api.stripe.com",
+        "https://*.paypal.com",
+        "https://fonts.googleapis.com",
+        "https://fonts.gstatic.com"
+    ],
+    "style-src-elem": [
+        "'unsafe-inline'",
+        "https://fonts.googleapis.com"
+    ],
+    "font-src": [
+        "data:",
+        "https://fonts.gstatic.com"
+    ],
+    "img-src": [
+        "data:",
+        "https://shop.plandalf.dev",
+        "https://plandalf.dev",
+        "https://*.r2.cloudflarestorage.com",
+        "https://*.paypalobjects.com"
+    ]
+}
